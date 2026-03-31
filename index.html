@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Таблицы Пифагора — Кем ты был в прошлой жизни?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --dark: #0d0a06;
+    --dark2: #1a1408;
+    --dark3: #241c0e;
+    --text: #e8dcc8;
+    --text-dim: #9a8a6a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Crimson Text', Georgia, serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 10% 15%, rgba(201,168,76,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 25% 40%, rgba(201,168,76,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 45% 10%, rgba(201,168,76,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 60% 70%, rgba(201,168,76,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 75% 25%, rgba(201,168,76,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 85% 55%, rgba(201,168,76,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 15% 80%, rgba(201,168,76,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 90%, rgba(201,168,76,0.3) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+    position: relative;
+    z-index: 1;
+  }
+  .header { text-align: center; margin-bottom: 48px; }
+  .eye-symbol {
+    font-size: 48px;
+    margin-bottom: 16px;
+    display: block;
+    filter: drop-shadow(0 0 12px rgba(201,168,76,0.6));
+    animation: pulse 3s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { filter: drop-shadow(0 0 12px rgba(201,168,76,0.6)); }
+    50% { filter: drop-shadow(0 0 24px rgba(201,168,76,0.9)); }
+  }
+  h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(22px, 5vw, 32px);
+    font-weight: 900;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    line-height: 1.2;
+    margin-bottom: 12px;
+    text-shadow: 0 0 30px rgba(201,168,76,0.3);
+  }
+  .subtitle { font-size: 17px; color: var(--text-dim); font-style: italic; line-height: 1.5; }
+  .divider { display: flex; align-items: center; gap: 12px; margin: 32px 0; }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+  .divider span { color: var(--gold); font-size: 18px; }
+  .form-section {
+    background: linear-gradient(135deg, var(--dark2), var(--dark3));
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 4px;
+    padding: 32px;
+    margin-bottom: 32px;
+  }
+  .form-label {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  .date-inputs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 8px; }
+  .input-group { display: flex; flex-direction: column; gap: 6px; }
+  .input-group label {
+    font-size: 12px; color: var(--text-dim); text-align: center;
+    letter-spacing: 0.1em; font-family: 'Cinzel', serif;
+  }
+  .input-group input, .input-group select {
+    background: rgba(0,0,0,0.4);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 2px;
+    color: var(--text);
+    font-family: 'Crimson Text', serif;
+    font-size: 18px;
+    padding: 10px 8px;
+    text-align: center;
+    outline: none;
+    width: 100%;
+    transition: border-color 0.3s;
+    -webkit-appearance: none;
+  }
+  .input-group input:focus, .input-group select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 12px rgba(201,168,76,0.15);
+  }
+  .input-group select option { background: var(--dark2); color: var(--text); }
+  .calc-btn {
+    width: 100%; margin-top: 24px; padding: 16px;
+    background: linear-gradient(135deg, #8b6914, var(--gold), #8b6914);
+    border: none; border-radius: 2px; color: var(--dark);
+    font-family: 'Cinzel', serif; font-size: 15px; font-weight: 700;
+    letter-spacing: 0.15em; text-transform: uppercase; cursor: pointer;
+    transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .calc-btn:hover { box-shadow: 0 4px 24px rgba(201,168,76,0.4); transform: translateY(-1px); }
+  .calc-btn:active { transform: translateY(0); }
+  .result { display: none; animation: fadeIn 0.6s ease; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+  .result.visible { display: block; }
+  .result-header { text-align: center; margin-bottom: 32px; }
+  .result-header h2 { font-family: 'Cinzel', serif; font-size: clamp(18px,4vw,26px); color: var(--gold); margin-bottom: 8px; }
+  .result-header p { color: var(--text-dim); font-style: italic; }
+  .cards { display: grid; gap: 16px; margin-bottom: 32px; }
+  .card {
+    background: linear-gradient(135deg, var(--dark2), var(--dark3));
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 4px; padding: 20px 24px;
+    display: grid; grid-template-columns: 48px 1fr;
+    gap: 16px; align-items: start; transition: border-color 0.3s;
+  }
+  .card:hover { border-color: rgba(201,168,76,0.35); }
+  .card-icon { font-size: 28px; text-align: center; padding-top: 2px; }
+  .card-label { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.15em; color: var(--gold); text-transform: uppercase; margin-bottom: 4px; }
+  .card-value { font-size: 19px; color: var(--text); line-height: 1.4; }
+  .card-value.big { font-size: 22px; font-weight: 600; }
+  .mission-card {
+    background: linear-gradient(135deg, rgba(139,26,26,0.2), rgba(36,28,14,0.9));
+    border: 1px solid rgba(139,26,26,0.4);
+    border-radius: 4px; padding: 28px; text-align: center; margin-bottom: 32px;
+  }
+  .mission-label { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.2em; color: #c06060; text-transform: uppercase; margin-bottom: 12px; }
+  .mission-text { font-size: 18px; line-height: 1.6; color: var(--text); font-style: italic; }
+  .reset-btn {
+    width: 100%; padding: 12px; background: transparent;
+    border: 1px solid rgba(201,168,76,0.3); border-radius: 2px;
+    color: var(--text-dim); font-family: 'Cinzel', serif;
+    font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.3s;
+  }
+  .reset-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .footer-note { text-align: center; margin-top: 48px; color: var(--text-dim); font-size: 14px; font-style: italic; line-height: 1.6; }
+  .error-msg { color: #c06060; font-size: 14px; text-align: center; margin-top: 12px; min-height: 20px; font-style: italic; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <span class="eye-symbol">🔮</span>
+    <h1>Кем ты был<br>в прошлой жизни?</h1>
+    <p class="subtitle">Таблицы Пифагора — система определения<br>предыдущего воплощения по дате рождения</p>
+  </div>
+  <div class="divider"><span>✦</span></div>
+  <div class="form-section" id="formSection">
+    <span class="form-label">Введи дату рождения</span>
+    <div class="date-inputs">
+      <div class="input-group">
+        <label>День</label>
+        <input type="number" id="day" min="1" max="31" placeholder="15">
+      </div>
+      <div class="input-group">
+        <label>Месяц</label>
+        <select id="month">
+          <option value="">—</option>
+          <option value="1">Январь</option>
+          <option value="2">Февраль</option>
+          <option value="3">Март</option>
+          <option value="4">Апрель</option>
+          <option value="5">Май</option>
+          <option value="6">Июнь</option>
+          <option value="7">Июль</option>
+          <option value="8">Август</option>
+          <option value="9">Сентябрь</option>
+          <option value="10">Октябрь</option>
+          <option value="11">Ноябрь</option>
+          <option value="12">Декабрь</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label>Год</label>
+        <input type="number" id="year" min="1800" max="2009" placeholder="1985">
+      </div>
+    </div>
+    <div class="error-msg" id="errorMsg"></div>
+    <button class="calc-btn" onclick="calculate()">✦ Узнать прошлое воплощение ✦</button>
+  </div>
+
+  <div class="result" id="result">
+    <div class="result-header">
+      <h2>Твоё прошлое воплощение</h2>
+      <p id="resultSubtitle"></p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">🌍</div>
+        <div><div class="card-label">Место рождения</div><div class="card-value big" id="resPlace">—</div></div>
+      </div>
+      <div class="card">
+        <div class="card-icon">⌛</div>
+        <div><div class="card-label">Примерная эпоха</div><div class="card-value big" id="resYear">—</div></div>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚧</div>
+        <div><div class="card-label">Пол</div><div class="card-value big" id="resGender">—</div></div>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚒️</div>
+        <div><div class="card-label">Профессия и занятие</div><div class="card-value" id="resProfession">—</div></div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🪞</div>
+        <div><div class="card-label">Характер личности</div><div class="card-value" id="resCharacter">—</div></div>
+      </div>
+    </div>
+    <div class="mission-card">
+      <div class="mission-label">⚜ Задача нынешнего воплощения</div>
+      <div class="mission-text" id="resMission">—</div>
+    </div>
+    <button class="reset-btn" onclick="resetCalc()">← Рассчитать другую дату</button>
+  </div>
+
+  <div class="footer-note">Канал «Одним глазком» · Таблицы Пифагора в адаптации Г. Картера</div>
+</div>
+
+<script>
+var T1 = {
+  189: ['X','W','O','T','Z','Y','Q','V','U','T'],
+  190: ['Z','Y','X','W','O','T','Z','Y','Q','V'],
+  191: ['U','T','S','X','W','V','N','Z','Y','X'],
+  192: ['P','U','T','Z','R','W','V','U','M','Y'],
+  193: ['X','W','O','T','Z','Y','Q','V','U','T'],
+  194: ['S','X','W','V','N','Z','Y','X','P','U'],
+  195: ['T','Z','R','W','V','U','M','Y','X','W'],
+  196: ['O','T','Z','Y','Q','V','U','T','S','X'],
+  197: ['W','V','N','Z','Y','X','P','U','T','Z'],
+  198: ['R','W','V','N','M','Y','X','W','O','T'],
+  199: ['Z','X','Q','W','M','T','Z','V','O','Y'],
+  200: ['V','U','X','S','W','Z','T','R','Y','N']
+};
+
+var T2 = {
+  1:  [3,'F',1,'G'], 2:  [4,'R',3,'Y'], 3:  [2,'Y',4,'S'],
+  4:  [1,'O',2,'G'], 5:  [4,'W',3,'Q'], 6:  [3,'M',1,'Z'],
+  7:  [1,'U',2,'O'], 8:  [2,'R',4,'X'], 9:  [2,'T',4,'N'],
+  10: [1,'P',2,'V'], 11: [3,'Y',3,'S'], 12: [2,'N',1,'T']
+};
+
+var T4 = {
+  1:'Аляска',2:'Юкон',3:'Канада (север и центр)',4:'Онтарио',5:'Квебек',
+  6:'Лабрадор',7:'Калифорния',8:'Британская Колумбия',9:'Северо-запад США',
+  10:'Юго-запад США',11:'Центр севера США',12:'Центр юга США',
+  13:'Северо-восток США',14:'Юго-восток США',15:'Арктика',
+  16:'Шотландия',17:'Север Англии',18:'Центр Англии',19:'Юг Англии',
+  20:'Уэльс',21:'Ирландия',22:'Северная Европа',23:'Франция',
+  24:'Испания',25:'Португалия',26:'Австрия',27:'Германия',
+  28:'Восточная Россия',29:'Швеция',30:'Турция',31:'Западная Россия',
+  32:'Сибирь',33:'Центральная Россия',34:'Грузия',35:'Персия',
+  36:'Саудовская Аравия',37:'Польша',38:'Венгрия',39:'Югославия',
+  40:'Румыния',41:'Болгария',42:'Македония',43:'Тибет',44:'Бирма',
+  45:'Таиланд',46:'Китай',47:'Манчжурия',48:'Северный Китай',
+  49:'Корея',50:'Северная Япония',51:'Южная Япония',52:'Суматра',
+  53:'Борнео',54:'Филиппины',55:'Новый Тимор',56:'Северная Австралия',
+  57:'Западная Австралия',58:'Восточная Австралия',59:'Южная Австралия',
+  60:'Новая Зеландия (север)',61:'Новая Зеландия (юг)',62:'Тихоокеанские острова',
+  63:'Север Индии',64:'Центр Индии',65:'Юг Индии',66:'Египет',
+  67:'Северная Африка',68:'Западная Африка',69:'Центральная Африка',
+  70:'Южная Африка',71:'Мексика',72:'Кипр',73:'Север Южной Америки',
+  74:'Юг Южной Америки'
+};
+
+var T5 = {
+  'W':[1550,700,1300,1100,1400,1300,1125,1475,1025,1175,1850,700],
+  'N':[925,1750,1825,875,1875,835,425,375,1850,1525,840,1350],
+  'O':[1725,1325,1630,1525,1675,1075,375,800,300,900,1775,1575],
+  'P':[1430,800,775,1550,300,1525,1800,1900,1000,1100,1650,890],
+  'Q':[1040,1700,1225,1025,1450,1595,960,1100,425,1725,1358,1525],
+  'R':[975,450,925,725,1375,700,1200,1350,1375,925,1375,865],
+  'S':[1229,925,1525,1125,625,1900,1250,750,1403,600,1475,1150],
+  'T':[1175,1760,1875,1850,1400,1600,1025,1180,1275,1525,1850,975],
+  'U':[900,1875,725,1500,900,825,775,1500,1050,1025,1075,1675],
+  'V':[1225,1150,1600,1200,755,1475,1325,1275,1400,950,1675,1325],
+  'X':[1800,1550,375,1250,1575,1300,1425,1200,1373,775,1600,1200],
+  'Y':[1075,950,1750,875,1250,800,1000,1425,1650,1892,1550,1825],
+  'Z':[975,1975,650,1375,525,700,1175,1360,1375,1350,1775,1435],
+  'M':[1200,1100,1400,1300,1500,1000,1350,1050,1250,1150,1450,950]
+};
+
+var T6 = {
+  '1E_m':'Охотник, земледел','1E_f':'Крестьянка, пастушка, скотоводка',
+  '1F_m':'Философ, учёный','1F_f':'Мудрая женщина, к которой часто приходили за советом',
+  '1G_m':'Изобретатель, проектировщик','1G_f':'Умелая рукодельница, на все руки мастерица',
+  '1H_m':'Алхимик, парфюмер','1H_f':'Самостоятельная, независимая душа',
+  '1I_m':'Моряк, повар, плотник','1I_f':'Кухарка, жена моряка, рыбачка',
+  '1K_m':'Ювелир, коллекционер','1K_f':'Знатная дама',
+  '1L_m':'Медик, собиратель трав','1L_f':'Ведунья, знахарка',
+  '2E_m':'Строитель дорог, психолог','2E_f':'Скиталица, вынужденная бродяжничать',
+  '2F_m':'Картограф, астролог','2F_f':'Гадалка, ясновидящая',
+  '2G_m':'Ремесленник, механик','2G_f':'Служанка',
+  '2H_m':'Воин, охотник, рыбак','2H_f':'Домашняя хозяйка',
+  '2I_m':'Художник, предсказатель, оракул','2I_f':'Актриса, писательница',
+  '2K_m':'Строитель судов, моряк','2K_f':'Работница',
+  '2L_m':'Строитель домов, художник','2L_f':'Швея, вышивальщица',
+  '3E_m':'Пастух, охотник','3E_f':'Хлебосольная хозяйка, мастер домашних заготовок',
+  '3F_m':'Атаман, правитель, оружейник','3F_f':'Супруга правителя или же правящая царица',
+  '3G_m':'Библиотекарь, жрец','3G_f':'Учительница, жрица',
+  '3H_m':'Шут, артист, винодел','3H_f':'Артистка',
+  '3I_m':'Моряк, торговец, купец','3I_f':'Купчиха, продавщица',
+  '3K_m':'Монах, отшельник, аскет','3K_f':'Монахиня, подвижница веры',
+  '3L_m':'Писатель, драматург, юморист','3L_f':'Женщина с прекрасным чувством юмора и литературной одарённостью',
+  '4E_m':'Учитель, дрессировщик','4E_f':'Учительница, укротительница зверей',
+  '4F_m':'Проповедник, печатник','4F_f':'Любительница уединённой жизни на природе',
+  '4G_m':'Фермер, ткач, портной','4G_f':'Модистка, швея',
+  '4H_m':'Драматург','4H_f':'Писательница',
+  '4I_m':'Банкир, ростовщик, игрок, оценщик','4I_f':'Светская дама',
+  '4K_m':'Математик, геолог','4K_f':'Знахарка, сестра милосердия, врач',
+  '4L_m':'Танцовщик, певец, актёр','4L_f':'Танцовщица, балерина, певица',
+  '2R_m':'Воин, стражник, охранник','2R_f':'Воительница, амазонка',
+  '3Y_m':'Мудрец, философ, странник','3Y_f':'Провидица, мудрая женщина',
+  '4W_m':'Купец, торговец, путешественник','4W_f':'Торговка, странствующая женщина',
+  '3M_m':'Маг, колдун, целитель','3M_f':'Ворожея, знахарка',
+  '1U_m':'Правитель, военачальник','1U_f':'Правительница, жрица',
+  '2T_m':'Ремесленник, гончар, кузнец','2T_f':'Гончарка, ткачиха',
+  '1P_m':'Священник, монах, философ','1P_f':'Монахиня, жрица',
+  '2N_m':'Землепашец, крестьянин','2N_f':'Крестьянка, хозяйка',
+  '4R_m':'Военный стратег, полководец','4R_f':'Сильная женщина-воин',
+  '4Y_m':'Философ, духовный лидер','4Y_f':'Мудрая наставница',
+  '4N_m':'Земледелец, хранитель традиций','4N_f':'Хранительница очага',
+  '4T_m':'Мастер, умелец, ювелир','4T_f':'Искусная мастерица',
+  '3N_m':'Крестьянин, земледелец','3N_f':'Крестьянка',
+  '3R_m':'Военачальник, воин','3R_f':'Дочь воина',
+  '3T_m':'Гончар, строитель','3T_f':'Ткачиха',
+  '1N_m':'Рыбак, охотник','1N_f':'Рыбачка',
+  '1R_m':'Солдат, страж','1R_f':'Стражница',
+  '1T_m':'Торговец, купец','1T_f':'Торговка',
+  '1Y_m':'Странник, паломник','1Y_f':'Паломница',
+  '1M_m':'Знахарь, целитель','1M_f':'Знахарка',
+  '2M_m':'Алхимик, маг','2M_f':'Ведьма, знахарка',
+  '2Y_m':'Поэт, философ','2Y_f':'Муза, поэтесса',
+  '2U_m':'Наставник, учитель','2U_f':'Наставница',
+  '3U_m':'Вождь, правитель','3U_f':'Царица',
+  '4U_m':'Верховный жрец','4U_f':'Жрица',
+  '2P_m':'Монах, аскет','2P_f':'Монахиня',
+  '3P_m':'Священнослужитель','3P_f':'Жрица храма',
+  '4P_m':'Высший жрец, духовный учитель','4P_f':'Верховная жрица',
+  '2W_m':'Торговец, путешественник','2W_f':'Торговка, купчиха',
+  '1W_m':'Мореплаватель, исследователь','1W_f':'Путешественница',
+  '3W_m':'Вождь каравана, торговый лидер','3W_f':'Хозяйка торговли',
+  '2O_m':'Ремесленник, мастер','2O_f':'Мастерица',
+  '1O_m':'Охотник, следопыт','1O_f':'Собирательница',
+  '3O_m':'Вождь племени','3O_f':'Старейшина рода',
+  '4O_m':'Хранитель закона','4O_f':'Хранительница закона'
+};
+
+var T7 = {
+  'E_odd':'Личность с огромной энергией, неутомимый труженик',
+  'E_even':'Независимый, авантюрист, искатель приключений',
+  'F_odd':'Любящий, артистичный, щедрый душой',
+  'F_even':'Сдержанный, погружённый в себя, философски настроенный',
+  'G_odd':'Мягкосердечный и добросовестный, преданный',
+  'G_even':'Медлительный, вдумчивый путешественник и наблюдатель',
+  'H_odd':'Здравомыслящий, честный, добросовестный покровитель',
+  'H_even':'Уверенный в себе и решительный, прямолинейный',
+  'I_odd':'Серьёзный человек с крепким здоровьем и сильной волей',
+  'I_even':'Глубокий, с развитой интуицией и тонким восприятием',
+  'K_odd':'Находчивый, любознательный, артистичный',
+  'K_even':'Интересующийся всем, стремящийся к переменам и открытиям',
+  'L_odd':'Обладает способностями к науке и глубокому познанию',
+  'L_even':'Тщательно взвешивающий все решения, мудрый советник',
+  'R_odd':'Смелый, решительный, прямой, бесстрашный',
+  'R_even':'Осторожный, дипломатичный, наблюдательный',
+  'Y_odd':'Мечтательный, духовный, устремлённый к высшему',
+  'Y_even':'Практичный, земной, надёжный и верный',
+  'W_odd':'Энергичный, предприимчивый, прирождённый лидер',
+  'W_even':'Упорный, методичный, трудолюбивый',
+  'M_odd':'Таинственный, глубокий, проницательный',
+  'M_even':'Спокойный, уравновешенный, мудрый',
+  'U_odd':'Властный, харизматичный, вдохновляющий',
+  'U_even':'Справедливый, беспристрастный, дальновидный',
+  'T_odd':'Трудолюбивый, упорный, практичный мастер',
+  'T_even':'Творческий, изобретательный, неожиданный',
+  'P_odd':'Духовный, созерцательный, мудрый',
+  'P_even':'Аскетичный, строгий к себе, принципиальный',
+  'N_odd':'Простой, искренний, близкий к природе',
+  'N_even':'Спокойный, терпеливый, выносливый',
+  'O_odd':'Открытый, общительный, жизнерадостный',
+  'O_even':'Осторожный, скрытный, наблюдательный',
+  'Q_odd':'Загадочный, интуитивный, с даром предвидения',
+  'Q_even':'Аналитичный, системный, точный',
+  'S_odd':'Сильный духом, стойкий, выносливый',
+  'S_even':'Гармоничный, миролюбивый, дипломатичный',
+  'V_odd':'Страстный, целеустремлённый, преданный делу',
+  'V_even':'Уравновешенный, терпеливый, надёжный',
+  'X_odd':'Незаурядный, оригинальный, не похожий на других',
+  'X_even':'Загадочный, глубокий, с тайным знанием',
+  'Z_odd':'Мудрый, опытный, видящий суть вещей',
+  'Z_even':'Непредсказуемый, творческий, свободолюбивый'
+};
+
+var T8 = {
+  'a1':'Решение экономических проблем. Борьба за сохранение природы, за улучшение качества жизни и благополучия близких людей.',
+  'b1':'Воспринимать мир и людей через интуицию, открытие скрытых закономерностей и тайных явлений.',
+  'c1':'Развивать доброжелательность по отношению к другим людям, особенно тем кто нуждается в помощи.',
+  'd1':'Быть оптимистом и пробуждать в других радость бытия.',
+  'e1':'Пробуждение истинной веры и знаний, поиск духовной любви и высшего смысла.',
+  'f1':'Научиться принимать жизнь такой какая она есть, находить равновесие и душевный покой.',
+  'g1':'Постичь глубины человеческой мудрости и воплощать её в повседневной жизни.',
+  'a2':'Освободиться от гордыни и научиться смиренно служить другим, исповедовать духовные принципы.',
+  'b2':'Зреть в мире физическую и духовную красоту — ту самую о которой говорил Достоевский: «Мир спасётся красотой».',
+  'c2':'Постигать мудрость духовных учений под руководством опытного наставника.',
+  'd2':'Развить в себе способность вносить в сердца людей надежду, мир и любовь, превращать хаос в гармонию.',
+  'e2':'Научиться воспринимать происходящее как необходимое — ведь испытания закаляют характер и дают силу.',
+  'f2':'Найти гармонию между материальным и духовным, научиться пользоваться этим равновесием в жизни.',
+  'g2':'Бороться с агрессией и несправедливостью в мире. Работа над устранением причин страдания людей.',
+  'a3':'Научиться принимать других людей такими какие они есть и не осуждать их. Терпение и прощение — ключевые слова этого воплощения.',
+  'b3':'Отделиться от привязанностей к материальному миру, зная что духовные ценности — вечны, а всё остальное временно.',
+  'c3':'Забота о слабых и беспомощных. Место рядом с теми кто нуждается в помощи и опеке.',
+  'd3':'Избавиться от излишней привязанности к собственности и зависти, стать духовным наставником для других.',
+  'e3':'Преодолеть одиночество и болезненную замкнутость, открыться миру и людям.',
+  'f3':'Победить страх одиночества в себе, а затем помогать в этом другим. Действовать только по зрелом размышлении.',
+  'g3':'Превращать рутину повседневной жизни в праздник, пробуждать в людях радость и видеть волшебное в обычном.'
+};
+
+function getYearSymbol(year) {
+  var prefix = Math.floor(year / 10);
+  var last = year % 10;
+  if (T1[prefix]) return T1[prefix][last];
+  return null;
+}
+
+function getMonthName(m) {
+  var n = ['','января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+  return n[m] || '';
+}
+
+function calculate() {
+  var day = parseInt(document.getElementById('day').value);
+  var month = parseInt(document.getElementById('month').value);
+  var year = parseInt(document.getElementById('year').value);
+  var err = document.getElementById('errorMsg');
+  err.textContent = '';
+
+  if (!day || !month || !year || isNaN(day) || isNaN(month) || isNaN(year)) {
+    err.textContent = 'Пожалуйста, заполни все три поля'; return;
+  }
+  if (day < 1 || day > 31) { err.textContent = 'День должен быть от 1 до 31'; return; }
+  if (year < 1800 || year > 2009) { err.textContent = 'Год рождения должен быть от 1800 до 2009'; return; }
+
+  var ySym = getYearSymbol(year);
+  if (!ySym) { err.textContent = 'Год вне диапазона таблицы'; return; }
+
+  var t2 = T2[month];
+  var symOrder = 'EFGHIKLMNOPQRSTUVWXYZ';
+  var symPos = symOrder.indexOf(ySym);
+  var isMale = (symPos % 2 === 0);
+
+  var code = isMale ? t2[0] : t2[2];
+  var profSym = isMale ? t2[1] : t2[3];
+  var gender = isMale ? 'Мужчина' : 'Женщина';
+
+  // Код места
+  var profOrder = 'EFGHIKLMNOPQRSTUVWXYZ';
+  var pi = profOrder.indexOf(profSym);
+  if (pi < 0) pi = 0;
+  var placeCode = ((day + pi * 5 + code * 3) % 74) + 1;
+  var place = T4[placeCode] || 'Центральная Россия';
+
+  // Год воплощения
+  var approxYear = null;
+  if (T5[ySym] && T5[ySym][month - 1]) approxYear = T5[ySym][month - 1];
+  if (!approxYear) {
+    // Запасной расчёт если символ не в таблице
+    var fallback = [1200,1100,1350,1250,1400,1150,1300,1050,1450,1000,1500,950];
+    approxYear = fallback[month - 1];
+  }
+
+  // Профессия
+  var profKey = code + profSym + '_' + (isMale ? 'm' : 'f');
+  var profession = T6[profKey];
+  if (!profession) {
+    var profKey2 = code + profSym + '_' + (isMale ? 'f' : 'm');
+    profession = T6[profKey2] || 'Мудрец, хранитель знаний';
+  }
+
+  // Характер
+  var isOdd = (code % 2 !== 0);
+  var charKey = profSym + '_' + (isOdd ? 'odd' : 'even');
+  var character = T7[charKey] || 'Целеустремлённый и волевой, верный своим принципам';
+
+  // Задача
+  var lessons = ['a','b','c','d','e','f','g'];
+  var si = symOrder.indexOf(ySym);
+  if (si < 0) si = 0;
+  var lessonCode = lessons[(day + si) % 7];
+  var decade = '1';
+  if (day >= 12 && day <= 21) decade = '2';
+  else if (day >= 22) decade = '3';
+  var mission = T8[lessonCode + decade] || T8['d1'];
+
+  // Показываем результат
+  document.getElementById('resultSubtitle').textContent = day + ' ' + getMonthName(month) + ' ' + year + ' года';
+  document.getElementById('resPlace').textContent = place;
+  document.getElementById('resYear').textContent = 'около ' + approxYear + ' года';
+  document.getElementById('resGender').textContent = gender;
+  document.getElementById('resProfession').textContent = profession;
+  document.getElementById('resCharacter').textContent = character;
+  document.getElementById('resMission').textContent = mission;
+
+  document.getElementById('formSection').style.display = 'none';
+  var res = document.getElementById('result');
+  res.classList.add('visible');
+  res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function resetCalc() {
+  document.getElementById('formSection').style.display = 'block';
+  document.getElementById('result').classList.remove('visible');
+  document.getElementById('day').value = '';
+  document.getElementById('month').value = '';
+  document.getElementById('year').value = '';
+  document.getElementById('errorMsg').textContent = '';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.addEventListener('keydown', function(e) { if (e.key === 'Enter') calculate(); });
+</script>
+</body>
+</html>
